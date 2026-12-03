@@ -1,0 +1,149 @@
+---
+title: "My Research Poster Title"
+subtitle: "A simple example of a reproducible academic poster"
+author:
+  - name: "Jane Doe"
+    affiliations:
+      - name: "Department of EBS, Monash University"
+  - name: "John Smith"
+    affiliations:
+      - name: "Monash University"
+format:
+  poster-typst:
+    poster-size: "a0"                 # a0, a1, a2
+    poster-orientation: "landscape"  # portrait or landscape
+    poster-columns: 3                # explicitly use three columns
+    # poster-page-width: 1189mm      # optional custom width
+    # poster-page-height: 841mm      # optional custom height
+    poster-authors: "Jane Doe · John Smith"
+    poster-affiliations: "Department of EBS · Monash University"
+    poster-conference: "Research showcase · 2026"
+    poster-contact: "researcher@example.org"
+    poster-accent: "003B71"
+    # poster-title-size: 84
+    # poster-heading-size: 48
+    # poster-body-size: 27
+    # poster-caption-size: 24
+    fig-format: pdf
+knitr:
+  opts_chunk:
+    dev: png
+    dpi: 300
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+::: {.poster-takeaway label="KEY MESSAGE"}
+This example shows how to combine text, figures, and statistical results in one poster.
+:::
+
+::: {.poster-card tone="light" title="INTRODUCTION" width="100%" height="150mm" title-size="54pt" space="0"}
+This is an example academic poster created with **Quarto and Typst**. It demonstrates how to organise a research story using short sections, a figure, and a few summary statistics.
+
+Replace this paragraph with the background to your own research. Keep the introduction short and explain why the topic matters.
+:::
+
+::: {.poster-card tone="soft" title="OBJECTIVE" width="100%" height="115mm" space="0"}
+The objective of this example is to demonstrate a simple linear regression and show how its output can be presented in a reproducible poster.
+
+**Example question:** Is vehicle weight associated with fuel efficiency?
+:::
+
+::: {.poster-card tone="light" title="DATA" space="24"}
+We use the built-in `mtcars` dataset in R. No external files or downloads are needed.
+
+| Item | Example |
+|:--|:--|
+| Observations | 32 cars |
+| Predictor | Weight (`wt`) |
+| Response | Miles per gallon (`mpg`) |
+:::
+
+::: {.poster-colbreak}
+:::
+
+::: {.poster-card tone="light" title="METHOD"}
+We fit a linear regression model:
+
+$$
+\mathrm{mpg}_i = \beta_0 + \beta_1\,\mathrm{wt}_i + \varepsilon_i.
+$$
+
+::: {.poster-grid widths="1,1"}
+::: {}
+**1 · Fit**
+
+Estimate the regression coefficients.
+:::
+::: {}
+**2 · Visualise**
+
+Plot the observations and fitted line.
+:::
+:::
+:::
+
+::: {.poster-card tone="light" title="RESULTS"}
+The plot illustrates the observed relationship and the fitted regression line.
+
+```{r}
+#| label: fig-regression
+#| fig-cap: "Simple linear regression of fuel efficiency on vehicle weight."
+#| fig-width: 10
+#| fig-height: 6
+#| out-width: 100%
+library(ggplot2)
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point(color = "#1C5C99", size = 4, alpha = 0.8) +
+  geom_smooth(method = "lm", se = TRUE, color = "#003B71",
+              fill = "#D7E9F6", linewidth = 1.2) +
+  labs(x = "Weight (1,000 lb)", y = "Fuel efficiency (mpg)") +
+  theme_minimal(base_size = 22) +
+  theme(panel.grid.minor = element_blank())
+```
+:::
+
+::: {.poster-card tone="soft" title="MODEL SUMMARY"}
+```{r}
+#| label: tbl-regression
+#| tbl-cap: "Selected results from the fitted linear model."
+fit <- lm(mpg ~ wt, data = mtcars)
+knitr::kable(
+  data.frame(
+    Measure = c("Observations", "Intercept", "Weight coefficient", "R-squared"),
+    Value = c(nobs(fit),
+              round(coef(fit)[1], 2),
+              round(coef(fit)[2], 2),
+              round(summary(fit)$r.squared, 2))
+  ),
+  row.names = FALSE
+)
+```
+:::
+
+::: {.poster-colbreak}
+:::
+
+::: {.poster-card tone="medium" title="INTERPRETATION" space="40"}
+In this illustrative dataset, the fitted slope is negative: heavier vehicles tend to have lower fuel efficiency. This is an association, not evidence of causation.
+:::
+
+::: {.poster-card tone="dark" title="CONCLUSION" space="40"}
+**A simple model can tell a clear visual story.**
+
+Replace this section with the main finding of your own research, ideally in one or two sentences.
+:::
+
+::: {.poster-card tone="soft" title="NEXT STEPS" space="36"}
+Replace the sample data, model, plot, and text with your own work. You can also change the poster size, orientation, colours, and columns using the YAML settings above.
+:::
+
+::: {.poster-card tone="light" title="ACKNOWLEDGMENTS & CONTACT" space="30"}
+Add collaborators, funding sources, or supporting organisations here.
+
+**Email:** researcher@example.org
+
+**Project:** <https://github.com/yourname>
+:::
